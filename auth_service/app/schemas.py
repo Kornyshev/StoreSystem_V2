@@ -22,7 +22,7 @@ class UserCreate(BaseModel):
         return value
 
     @validator("password")
-    def validate_name(cls, value):
+    def validate_password(cls, value):
         # Регулярное выражение для проверки: минимум 3 символа, без строк из пробелов или начальных пробелов
         pattern = r'^(?!\s*$)(?!\s).{3,50}$'
         if not re.match(pattern, value):
@@ -59,12 +59,6 @@ class Login(BaseModel):  # Модель для аутентификации по
     password: str
 
     # Модель для успешного ответа на логин
-
-
-class LoginResponse(BaseModel):
-    message: str = Field("User successfully logged in")
-    access_token: str = Field(..., example="your_access_token")
-    token_type: str = Field("bearer", example="bearer")
 
 
 class LoginResponse(BaseModel):

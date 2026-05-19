@@ -75,7 +75,7 @@ async def refresh_token_endpoint(request: Request, db: Session = Depends(get_ses
 # Рендеринг страницы регистрации
 @router.get("/register/", include_in_schema=False)
 def register_page(request: Request):
-    return templates.TemplateResponse("register.html", {"request": request})
+    return templates.TemplateResponse(request, "register.html")
 
 
 @router.post("/register/", response_model=schemas.RegistrationResponse, status_code=status.HTTP_201_CREATED, responses={
@@ -133,7 +133,7 @@ def register_user(user: schemas.UserCreate, db: Session = Depends(database.get_s
 # Рендеринг страницы авторизации
 @router.get("/login/", include_in_schema=False)
 def register_page(request: Request):
-    return templates.TemplateResponse("login.html", {"request": request})
+    return templates.TemplateResponse(request, "login.html")
 
 
 # Авторизация пользователя и перенаправление на страницу store

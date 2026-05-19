@@ -70,42 +70,42 @@ def index():
 
 @app.get("/products", response_class=HTMLResponse, include_in_schema=False)
 def get_products_page(request: Request):
-    return templates.TemplateResponse("products.html", {"request": request})
+    return templates.TemplateResponse(request, "products.html")
 
 
 @app.get("/suppliers", response_class=HTMLResponse, include_in_schema=False)
 def get_suppliers_page(request: Request):
-    return templates.TemplateResponse("suppliers.html", {"request": request})
+    return templates.TemplateResponse(request, "suppliers.html")
 
 
 @app.get("/warehouses", response_class=HTMLResponse, include_in_schema=False)
 def get_warehouses_page(request: Request):
-    return templates.TemplateResponse("warehouses.html", {"request": request})
+    return templates.TemplateResponse(request, "warehouses.html")
 
 
 @app.get("/pending-approval", response_class=HTMLResponse, include_in_schema=False)
 async def pending_approval_page(request: Request):
-    return templates.TemplateResponse("pending_approval.html", {"request": request})
+    return templates.TemplateResponse(request, "pending_approval.html")
 
 
 @app.get("/user-list", response_class=HTMLResponse, include_in_schema=False)
 def get_user_list(request: Request):
-    return templates.TemplateResponse("userlist.html", {"request": request})
+    return templates.TemplateResponse(request, "userlist.html")
 
 
 @app.get("/orders", response_class=HTMLResponse, include_in_schema=False)
-def get_user_list(request: Request):
-    return templates.TemplateResponse("orders.html", {"request": request})
+def get_orders_page(request: Request):
+    return templates.TemplateResponse(request, "orders.html")
 
 
 @app.get("/cart", response_class=HTMLResponse, include_in_schema=False)
 def cart_page(request: Request):
-    return templates.TemplateResponse("cart.html", {"request": request})
+    return templates.TemplateResponse(request, "cart.html")
 
 
 @app.get("/shipments", response_class=HTMLResponse, include_in_schema=False)
 async def shipments_page(request: Request):
-    return templates.TemplateResponse("shipments.html", {"request": request})
+    return templates.TemplateResponse(request, "shipments.html")
 
 
 @app.get("/warehouses_detail/{warehouse_id}", response_class=HTMLResponse, include_in_schema=False)
@@ -113,8 +113,7 @@ def warehouse_page(
         warehouse_id: str, request: Request):
 
     # Передаем данные о складе и продуктах в шаблон
-    return templates.TemplateResponse("product_in_warehouse.html", {
-        "request": request,
+    return templates.TemplateResponse(request, "product_in_warehouse.html", {
         "warehouse": warehouse_id,
     })
 
@@ -122,12 +121,12 @@ def warehouse_page(
 @app.get("/chat-ui", response_class=HTMLResponse)
 def chat_ui(request: Request):
     # здесь можно какую-то логику проверить
-    return templates.TemplateResponse("chats.html", {"request": request})
+    return templates.TemplateResponse(request, "chats.html")
 
 
 @app.get("/admin_orders", response_class=HTMLResponse, include_in_schema=False)
 async def pending_approval_page(request: Request):
-    return templates.TemplateResponse("admin_orders.html", {"request": request})
+    return templates.TemplateResponse(request, "admin_orders.html")
 
 
 # Обновляем OpenAPI-схему для отображения Bearer токена в Swagger UI
